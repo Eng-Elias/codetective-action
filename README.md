@@ -76,7 +76,7 @@ Forked pull requests often receive read-only tokens. codetective still scans and
 
 ## Configuration
 
-The action respects a repository-root `codetective.yaml` when present. See the [configuration reference](https://github.com/Eng-Elias/codetective/blob/dev/docs/CONFIG.md) and [CI guide](https://github.com/Eng-Elias/codetective/blob/dev/docs/CI.md).
+The action respects a repository-root `codetective.yaml` when present. See the [configuration reference](https://github.com/Eng-Elias/codetective/blob/v0.3.1/docs/CONFIG.md) and [CI guide](https://github.com/Eng-Elias/codetective/blob/v0.3.1/docs/CI.md).
 
 ## Pinning
 
