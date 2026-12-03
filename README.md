@@ -41,7 +41,7 @@ For a clean run, the action exits successfully. Findings at or above `fail_on` m
 | Input | Default | Description |
 |---|---:|---|
 | `token` | `${{ github.token }}` | GitHub token used for PR comments, statuses, annotations, and SARIF upload |
-| `version` | `v0.3.1` | codetective release version to install |
+| `version` | `v0.3.2` | codetective release version to install |
 | `scanners` | empty | Comma-separated scanner selection; empty means all enabled scanners |
 | `fail_on` | `high` | Severity threshold that makes the scan exit 1 (`critical`, `high`, `medium`, `low`, `info`, `never`) |
 | `base` | PR base SHA | Base ref/SHA for diff-scoped scans |
@@ -76,7 +76,7 @@ Forked pull requests often receive read-only tokens. codetective still scans and
 
 ## Configuration
 
-The action respects a repository-root `codetective.yaml` when present. See the [configuration reference](https://github.com/Eng-Elias/codetective/blob/v0.3.1/docs/CONFIG.md) and [CI guide](https://github.com/Eng-Elias/codetective/blob/v0.3.1/docs/CI.md).
+The action respects a repository-root `codetective.yaml` when present. See the [configuration reference](https://github.com/Eng-Elias/codetective/blob/v0.3.2/docs/CONFIG.md) and [CI guide](https://github.com/Eng-Elias/codetective/blob/v0.3.2/docs/CI.md).
 
 ## Pinning
 
