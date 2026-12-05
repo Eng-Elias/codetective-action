@@ -1,0 +1,64 @@
+name: release-action
+
+on:
+  workflow_dispatch:
+    inputs:
+      codetective_version:
+        description: codetective engine version to use by default, for example v0.3.3
+        required: true
+        type: string
+      action_version:
+        description: immutable action release version to publish, for example v1.0.3
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+
+      - name: validate inputs and update action defaults
+        run: scripts/prepare-action-release.sh "${{ inputs.codetective_version }}" "${{ inputs.action_version }}"
+
+      - name: commit action update
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo 'no action source changes needed'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add action.yml action/install-codetective.sh README.md scripts/prepare-action-release.sh .github/workflows/release-action.yml
+          git commit -m "Use codetective ${{ inputs.codetective_version }} by default"
+          git push origin main
+
+      - name: publish action tags and release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTION_VERSION: ${{ inputs.action_version }}
+          CODETECTIVE_VERSION: ${{ inputs.codetective_version }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git fetch origin --tags --force
+          if git rev-parse -q --verify "refs/tags/${ACTION_VERSION}" >/dev/null; then
+            echo "tag ${ACTION_VERSION} already exists" >&2
+            exit 1
+          fi
+          git tag "$ACTION_VERSION" origin/main
+          git push origin "$ACTION_VERSION"
+          git tag -f v1 origin/main
+          git push --force-with-lease origin refs/tags/v1
+          gh release create "$ACTION_VERSION" \
+            --title "codetective-action ${ACTION_VERSION}" \
+            --notes "Use codetective ${CODETECTIVE_VERSION} by default. The action installs checksum-verified release binaries and pinned scanner versions." \
+            --verify-tag
