@@ -57,7 +57,7 @@ jobs:
           git tag "$ACTION_VERSION" origin/main
           git push origin "$ACTION_VERSION"
           git tag -f v1 origin/main
-          git push --force-with-lease origin refs/tags/v1
+          git push --force origin refs/tags/v1
           gh release create "$ACTION_VERSION" \
             --title "codetective-action ${ACTION_VERSION}" \
             --notes "Use codetective ${CODETECTIVE_VERSION} by default. The action installs checksum-verified release binaries and pinned scanner versions." \
